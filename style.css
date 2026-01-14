@@ -1,0 +1,138 @@
+/* ---  STYLES --- */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+
+body {
+    background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), 
+                url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600');
+    background-size: cover;
+    background-attachment: fixed;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* --- NAVIGATION BAR --- */
+.navbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 5%; background: rgba(0,0,0,0.95);
+    border-bottom: 3px solid #ff7200; position: sticky; top: 0; z-index: 1000;
+}
+
+.nav-logo {
+    height: 60px; width: 60px; border-radius: 50%; border: 2px solid #ff7200;
+    background: white; object-fit: contain; cursor: pointer; transition: 0.3s;
+}
+
+.nav-links { display: flex; list-style: none; }
+.nav-links li a { 
+    color: white; text-decoration: none; margin: 0 15px; 
+    font-weight: 600; font-size: 13px; transition: 0.3s; 
+}
+.nav-links li a:hover { color: #ff7200; }
+
+.search-bar { display: flex; background: #222; border-radius: 5px; padding: 5px; }
+.search-bar input { background: none; border: none; color: white; padding: 5px; outline: none; }
+.search-bar button { background: none; border: none; color: #ff7200; cursor: pointer; }
+
+/* --- HERO & MAIN CONTAINER --- */
+.hero { min-height: 90vh; display: flex; align-items: center; }
+.container {
+    display: flex; flex-wrap: wrap; justify-content: space-between;
+    align-items: flex-start; width: 90%; max-width: 1400px; margin: 0 auto; gap: 40px;
+}
+
+.hero-text { flex: 1; min-width: 320px; padding-top: 50px; }
+.hero-text h1 { font-size: 3.5rem; line-height: 1.1; margin-bottom: 20px; }
+.hero-text span { color: #ff7200; }
+
+/* --- THE MAIN CONTENT BOX --- */
+.form-container {
+    background: rgba(15, 15, 15, 0.95); padding: 40px; border-radius: 20px;
+    border: 4px solid #ff7200; box-shadow: 0 10px 40px rgba(0,0,0,0.7);
+    flex: 2; 
+    min-height: 500px; width: 100%; animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ---  COMPONENTS --- */
+.app-section { display: none; } 
+
+h2 { color: #ff7200; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px; }
+
+input, select, textarea {
+    width: 100%; padding: 12px; margin: 10px 0; background: #000;
+    border: 1px solid #333; color: white; border-radius: 5px;
+}
+
+.login-btn, .join-btn {
+    background: #ff7200; color: white; border: none; padding: 12px 25px;
+    font-weight: bold; cursor: pointer; border-radius: 5px; transition: 0.3s;
+}
+.login-btn:hover { background: #e66700; transform: scale(1.02); }
+
+.login-footer { margin-top: 15px; font-size: 13px; color: #888; }
+.footer-link { color: #ff7200; text-decoration: none; }
+.footer-link:hover { text-decoration: underline; }
+
+/* --- SPECIAL LAYOUTS  --- */
+#resources-page[style*="display: block"], 
+#about-page[style*="display: block"] {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr; 
+    gap: 30px;
+}
+
+/* --- RESISTOR TOOL --- */
+#resistorResult {
+    background: #111; padding: 15px; border-left: 5px solid #ff7200;
+    margin: 20px 0; font-family: monospace; font-size: 1.2rem;
+}
+
+/* --- FORMULA TABLES --- */
+.formula-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+.formula-table th { background: #ff7200; color: white; padding: 10px; text-align: left; }
+.formula-table td { padding: 10px; border-bottom: 1px solid #222; font-size: 13px; }
+.formula-table tr:hover { background: rgba(255, 114, 0, 0.05); }
+
+/* --- PRINT FUNCTION --- */
+.print-btn { background: #333; color: white; border: 1px solid #ff7200; padding: 5px 10px; cursor: pointer; }
+@media print {
+    body * { visibility: hidden; }
+    #printableTable, #printableTable * { visibility: visible; }
+    #printableTable { position: absolute; left: 0; top: 0; width: 100%; color: black !important; }
+}
+
+/* --- GALLERY  --- */
+.gallery-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 15px; margin-top: 20px;
+}
+.project-item img {
+    width: 100%; height: 120px; object-fit: cover; border-radius: 5px;
+    cursor: pointer; border: 2px solid transparent; transition: 0.3s;
+}
+.project-item img:hover { border-color: #ff7200; }
+
+/* --- LIGHTBOX --- */
+.lightbox-overlay {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.95); z-index: 10001; justify-content: center; align-items: center;
+}
+.lightbox-container {
+    background: #111; border: 3px solid #ff7200; border-radius: 10px;
+    max-width: 800px; width: 90%; overflow: hidden;
+}
+.lightbox-container img { width: 100%; max-height: 60vh; object-fit: contain; }
+.lightbox-details { padding: 25px; }
+
+/* --- MEDIA SECTION --- */
+.media-section { padding: 60px 5%; background: #050505; border-top: 3px solid #ff7200; }
+.media-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+
+/* --- MOBILE RESPONSIVENESS --- */
+@media (max-width: 900px) {
+    .container { flex-direction: column; }
+    #resources-page[style*="display: block"], 
+    #about-page[style*="display: block"] { grid-template-columns: 1fr; }
+    .media-grid { grid-template-columns: 1fr; }
+}

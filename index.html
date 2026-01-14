@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eng.Pro | Electrical Engineering Toolkit</title>
+    <link rel="icon" type="image/png" href="my-logo.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+          <a href="javascript:void(0)" onclick="showSection('toolkit')" style="display: block; border: none;"></a>
+              <img src="my-logo.png" alt="Eng.Pro Logo" class="nav-logo">
+          </a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#" onclick="showSection('toolkit')">HOME</a></li>
+            <li><a href="#" onclick="showSection('about-page')">ABOUT</a></li>
+            <li><a href="#" onclick="showSection('resources-page')">RESOURCES</a></li>
+            <li><a href="#" onclick="showSection('design-gallery')">DESIGN</a></li>
+            <li><a href="#" onclick="showSection('contact-page')">CONTACT</a></li>
+        </ul>
+        <ul class="nav-links">
+             <li><a href="#" onclick="showSection('toolkit')">HOME</a></li>
+             <li><a href="#" onclick="handleLogout()" style="color: #ff4444;"><i class="fas fa-sign-out-alt"></i> LOGOUT</a></li>
+        </ul>
+        <div class="search-bar">
+            <input type="text" placeholder="Search...">
+            <button><i class="fas fa-search"></i></button>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <div class="container">
+            <div class="hero-text" id="heroText">
+                <h1>Electrical Engineering Systems and <br><span>Development</span></h1>
+                <p>Professional grade tools for circuit analysis in Electrical Engineering.</p>
+                <button class="join-btn">EXPLORE TOOLKIT</button>
+            </div>
+
+            <div class="form-container">
+<div id="loginForm">
+    <h2>Engineer Login</h2>
+    <input type="email" placeholder="Email Address" id="email">
+    <input type="password" placeholder="password">
+    <button class="login-btn" onclick="handleLogin()">LOG IN</button>
+    
+    <div class="login-footer">
+        <a href="#" class="footer-link">Forgot Password?</a>
+        <p>Don't have an account? <a href="#" class="footer-link sign-up">Sign Up</a></p>
+    </div>
+</div>                
+                
+                <div id="toolkit" class="app-section">
+                    <h2>Ohm's Law calculator</h2>
+                    
+
+                    <select id="calculatorMode" onchange="updateLabels()">
+                        <option value="V">Solve for Voltage (V)</option>
+                        <option value="I">Solve for Current (I)</option>
+                        <option value="R">Solve for Resistance (R)</option>
+                    </select>
+                    <div class="input-group">
+                        <label id="label1">Current (A)</label>
+                        <input type="number" id="input1" step="any">
+                    </div>
+                    <div class="input-group">
+                        <label id="label2">Resistance (Ω)</label>
+                        <input type="number" id="input2" step="any">
+                    </div>
+                    <button class="login-btn" onclick="calculate()">ANSWER</button>
+                    <p id="resultText" class="res-highlight">Result: --</p>
+                </div>
+
+               
+<div id="about-page" class="app-section">
+    <div class="about-grid">
+        <div class="about-bio">
+            <h2>The Engineer</h2>
+            <p>I am an Electrical Engineering student at <strong>Machakos University</strong>, passionate about  theoretical physics and practical hardware applications.</p>
+            <p>My work focuses on power systems, embedded electronics, and developing digital tools that simplify complex engineering workflows.</p>
+            
+            <div class="skill-container">
+                <span class="skill-tag">Power Systems</span>
+                <span class="skill-tag">Circuit Design</span>
+                <span class="skill-tag"> Development</span>
+            </div>
+        </div>
+
+        <div class="about-project">
+            <h2>The Engineering Toolkit</h2>
+            <p>This platform is developed for students pursuing Electrical And electronic Engineering Course. It integrates:</p>
+            <ul class="project-list">
+                <li><strong>Ohm's Law Section:</strong> A real-time calculator for V, I, and R parameters.</li>
+                <li><strong>Resistor Identifier:</strong> A visual 4-band color code identifier for resistors identification.</li>
+                <li><strong>Reference Library:</strong> A centralized database of fundamental electrical formulas and technical documentation.</li>
+                <li><strong>Design Gallery:</strong> A professional showcase for electrial  prototypes.</li>
+            </ul>
+        </div>
+        <div class="university-badge" style="border: 2px solid #ff7200; padding: 5px 10px; display: inline-block; border-radius: 20px; color: #ff7200; font-weight: bold; font-size: 12px; margin-bottom: 10px;">
+             MACHAKOS UNIVERSITY | SCHOOL OF ENGINEERING
+        </div>
+    </div>
+</div>
+                <div id="resources-page" class="app-section">
+                    <h2>4-Band Resistor</h2>
+                    <div class="resistor-inputs">
+                        <select id="band1" onchange="updateResistorColor()"></select>
+                        <select id="band2" onchange="updateResistorColor()"></select>
+                        <select id="multiplier" onchange="updateResistorColor()"></select>
+                        <select id="tolerance" onchange="updateResistorColor()">
+                            <option value="5">Gold (±5%)</option>
+                            <option value="10">Silver (±10%)</option>
+                        </select>
+                    </div>
+                    <div id="resistorResult">Value: --</div>
+<div class="formula-reference">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+        <h3>Engineering Cheat Sheet</h3>
+        <button onclick="printTable()" class="print-btn"><i class="fas fa-print"></i> PRINT PDF</button>
+    </div>
+    
+    <div id="printableTable">
+        <table class="formula-table">
+            <thead>
+                <tr>
+                    <th>To Find</th>
+                    <th>Formula</th>
+                    <th>Unit</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Voltage (V)</td><td>V = I* R</td><td>Volts (V)</td></tr>
+                <tr><td>Current (I)</td><td>I = V/R</td><td>Amperes (A)</td></tr>
+                <tr><td>Resistance (R)</td><td>R = V/I</td><td>Ohms (Ω)</td></tr>
+                <tr><td>Power (P)</td><td>P = V *I</td><td>Watts (W)</td></tr>
+                <tr><td>Power (P)</td><td>P = {V^2}/R</td><td>Watts (W)</td></tr>
+                <tr><td>Power (P)</td><td>P = I^2*R</td><td>Watts (W)</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>                    
+<div class="formula-reference">
+ <h3>Engineering Cheat Sheet</h3>
+    <table class="formula-table">
+        <thead>
+            <tr>
+                <th>To Find</th>
+                <th>Formula</th>
+                <th>Unit</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Voltage (V)</td>
+                <td>V = I*R</td>
+                <td>Volts (V)</td>
+            </tr>
+            <tr>
+                <td>Current (I)</td>
+                <td>I = V/R</td>
+                <td>Amperes (A)</td>
+            </tr>
+            <tr>
+                <td>Resistance (R)</td>
+                <td>R = V/I</td>
+                <td>Ohms (Ω)</td>
+            </tr>
+            <tr>
+                <td>Power (P)</td>
+                <td>P = V* I</td>
+                <td>Watts (W)</td>
+            </tr>
+            <tr>
+                <td>Power (P)</td>
+                <td>P = I^2* R</td>
+                <td>Watts (W)</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+                </div>
+
+                <div id="design-gallery" class="app-section">
+                    <h2>Project Gallery</h2>
+                    <div class="gallery-grid">
+                        <div class="project-item">
+                            <img src="https://images.unsplash.com/photo-1555664424-778a1e5e1b48?auto=format&fit=crop&w=400" onclick="openLightbox(this.src, 'Smart Home Controller: High-performance IoT system using ESP32 with MQTT protocol for real-time automation.')">
+                        </div>
+                        <div class="project-item">
+                            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=400" onclick="openLightbox(this.src, 'Industrial PCB: 4-layer impedance-controlled power distribution board for high-speed signal processing.')">
+                        </div>
+                        <div class="project-item">
+                            <img src="zaa.jfif" width="150" length="150" onclick="openLightbox(this.src, 'basic formulas')">
+                        </div>
+                        <div class="project-item">
+                            <img src="za.jpeg" width="150" length="150" onclick="openLightbox(this.src, 'The KL-21001 Linear Circuit Lab with KL-13001 module is an educational setup featuring DC/AC meters, digital display, function generator, fixed and adjustable power supplies, and a component-rich experiment board for hands-on learning in basic electrical and electronic circuits.')">
+                        </div>
+                        <div class="project-item">
+                            <img src="ze.jpeg" width="150" length="150" onclick="openLightbox(this.src, 'Smart Home Controller: High-performance IoT system using ESP32 with MQTT protocol for real-time automation.')">
+                        </div>
+                        <div class="project-item">
+                            <img src="zi.jpeg" width="150" length="150" onclick="openLightbox(this.src, ' The DT-830D Digital Multimeter is a compact, handheld device used for measuring voltage (AC/DC), current (DC), resistance, and testing components like diodes and transistors. It features a rotary selector, digital display, and multiple input jacks for versatile electrical diagnostics.')">
+                        </div>
+                        <div class="project-item">
+                            <img src="zo.jpeg" width="150" length="150" onclick="openLightbox(this.src, 'This collection of multicolored test leads and cables—featuring banana plugs, alligator clips, and probe tips—is used for connecting electronic instruments like multimeters and power supplies to circuits, enabling accurate testing, diagnostics, and experimentation in electrical and electronics labs.')">
+                        </div>
+                        <div class="project-item">
+                            <img src="zu.jpeg" width="150" length="150" onclick="openLightbox(this.src, 'The GW Instek GOS-622G is a dual-channel analog oscilloscope designed for visualizing electrical signals over time. It features adjustable vertical and horizontal controls, multiple trigger modes, and supports AC/DC coupling. With a maximum input of 400V and detailed waveform tuning options, it's ideal for signal analysis in educational and lab environments.')">
+                        </div>
+                        <div class="project-item">
+                            <img src="zuu.jpeg" width="150" length="150" onclick="openLightbox(this.src, 'This image is a visual representation of electrical engineering, featuring schematic symbols like resistors, capacitors, diodes, switches, and ICs overlaid on a PCB layout.')">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="contact-page" class="app-section">
+                    <h2>Contact</h2>
+                    <input type="text" placeholder="Name">
+                    <textarea placeholder="Message..." class="contact-area"></textarea>
+                    <button class="login-btn">SEND MESSAGE</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="media-section">
+        <h2>Learning Resources</h2>
+        <div class="media-grid">
+            <div class="media-item">
+                <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=400" alt="Circuit Board">
+                <p>Circuit Analysis Basics</p>
+            </div>
+            <div class="media-item">
+                <iframe width="100%" height="300px" src="https://www.youtube.com/embed/uZ-m91IEkjQ" frameborder="0" allowfullscreen></iframe>
+                <p>Tutorial: Intro to Ohm's Law</p>
+            </div>
+        </div>
+    </section>
+
+    <div id="lightbox" class="lightbox-overlay" onclick="closeLightbox()">
+        <div class="lightbox-container" onclick="event.stopPropagation()">
+            <img id="lightbox-img" src="" alt="Project View">
+            <div class="lightbox-details">
+                <h3>Technical Specifications</h3>
+                <p id="desc-text"></p>
+                <button class="login-btn" onclick="closeLightbox()">BACK TO GALLERY</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
